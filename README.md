@@ -27,8 +27,8 @@ Docker solves reproducibility but introduces container overhead, file-system syn
 | **Node.js** | `node` | nodejs.org dist | `node`, `npm`, `npx`, `corepack` | `PATH` | ✅ Supported |
 | **Java JDK** | `java` | Adoptium Temurin JDK | `java`, `javac`, `jar`, `javap` | `JAVA_HOME`, `PATH` | ✅ Supported |
 | **.NET SDK** | `dotnet` | Microsoft .NET Release Index | `dotnet` | `DOTNET_ROOT`, `PATH` | ✅ Supported |
-| **Go SDK** | `go` | go.dev/dl | `go`, `gofmt` | `GOROOT`, `GOPATH`, `PATH` | 🗓️ Roadmap |
-| **Python** | `python` | python.org / Standalone | `python`, `pip`, `venv` | `PYTHONPATH`, `PATH` | 🗓️ Roadmap |
+| **Go SDK** | `go` | go.dev/dl | `go`, `gofmt` | `GOROOT`, `PATH` | ✅ Supported |
+| **Python** | `python` | Standalone Python Distribution | `python`, `pip`, `venv` | `PYTHONHOME`, `PATH` | ✅ Supported |
 
 ### 🗄️ Planned Native Services
 
@@ -40,41 +40,39 @@ Docker solves reproducibility but introduces container overhead, file-system syn
 
 ---
 
-## ⚔️ How Splsh Compares
+## 📂 Demo Projects
 
-| Feature | Docker | Scoop / Homebrew | Splsh |
-| :--- | :--- | :--- | :--- |
-| **Execution Model** | Isolated VM / Container | Host Native | Host Native |
-| **Scope** | Container OS | Machine-level | Project-local (`.splsh/`) |
-| **PATH Modification** | N/A | Global user PATH | Per-process execution |
-| **Performance** | Virtualized / Emulated | Native | Native |
-| **Footprint** | High (GBs, VM RAM) | Low | Lightweight (tool binaries only) |
-| **Setup Command** | `docker compose up` | Manual PATH setups | `splsh install` |
+The repository includes ready-to-run demo projects inside [`demo/`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo):
 
----
+1. **[`demo/node-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/node-demo)** (Node.js React + Vite SPA):
+   ```cmd
+   cd demo/node-demo
+   ..\..\splsh.exe npm run dev
+   ```
 
-## 📁 Project-Local Structure
+2. **[`demo/java-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/java-demo)** (Java JDK App):
+   ```cmd
+   cd demo/java-demo
+   ..\..\splsh.exe java -cp bin com.demo.Application
+   ```
 
-Running `splsh init` creates a lightweight `.splsh/` directory in your repository:
+3. **[`demo/net-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/net-demo)** (ASP.NET Core Web API):
+   ```cmd
+   cd demo/net-demo
+   ..\..\splsh.exe dotnet run
+   ```
 
-```
-my-project/
-├── splsh.yaml
-├── .gitignore
-├── .splsh/
-│   ├── tools/
-│   │   ├── node/24.19.0/
-│   │   ├── java/21.0.12+8.0.LTS/
-│   │   └── dotnet/10.0.302/
-│   ├── services/
-│   ├── downloads/
-│   ├── cache/
-│   └── state/
-├── frontend/
-└── backend/
-```
+4. **[`demo/python-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/python-demo)** (Python Standalone App):
+   ```cmd
+   cd demo/python-demo
+   ..\..\splsh.exe python app.py
+   ```
 
-The generated `.splsh/` folder is automatically added to `.gitignore`.
+5. **[`demo/go-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/go-demo)** (Go Application):
+   ```cmd
+   cd demo/go-demo
+   ..\..\splsh.exe go run main.go
+   ```
 
 ---
 
@@ -86,13 +84,15 @@ The generated `.splsh/` folder is automatically added to `.gitignore`.
 splsh init
 ```
 
-This auto-detects existing project files (`package.json`, `.nvmrc`, `pom.xml`, `*.csproj`) and generates `splsh.yaml`:
+This auto-detects existing project files (`package.json`, `.nvmrc`, `pom.xml`, `*.csproj`, `go.mod`, `.python-version`) and generates `splsh.yaml`:
 
 ```yaml
 tools:
   node: "24"
   java: "21"
   dotnet: "10"
+  go: "1.22"
+  python: "3.12"
 ```
 
 ### 2. Provision Environment
@@ -108,15 +108,11 @@ Splsh resolves required tools, verifies SHA256 checksums from official distribut
 Invoke native toolchains directly through `splsh`:
 
 ```cmd
-# Node.js / React
 splsh npm run dev
-
-# Java
-splsh javac -d bin -sourcepath src src/com/demo/Application.java
 splsh java -cp bin com.demo.Application
-
-# .NET
 splsh dotnet run
+splsh go run main.go
+splsh python app.py
 ```
 
 ---
@@ -138,6 +134,6 @@ This safely deletes `.splsh/`, `splsh.yaml`, and removes the `.splsh/` entry fro
 - `splsh init`: Initialize `splsh.yaml` with auto-detected project dependencies.
 - `splsh install`: Download and extract declared tools into `.splsh/tools/`.
 - `splsh list`: View declared vs installed tools and their version status.
-- `splsh env`: Inspect constructed environment variables (`PATH`, `JAVA_HOME`, `DOTNET_ROOT`).
+- `splsh env`: Inspect constructed environment variables (`PATH`, `JAVA_HOME`, `DOTNET_ROOT`, `GOROOT`, `PYTHONHOME`).
 - `splsh remove`: Remove all splsh configuration and `.splsh` binaries from the project.
 - `splsh <tool> <args...>`: Transparently execute any installed project toolchain.

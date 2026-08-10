@@ -20,6 +20,8 @@ func NewRegistry() *Registry {
 	r.Register(NewNodeTool())
 	r.Register(NewJavaTool())
 	r.Register(NewDotnetTool())
+	r.Register(NewGoTool())
+	r.Register(NewPythonTool())
 	return r
 }
 

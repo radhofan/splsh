@@ -56,6 +56,21 @@ func (r *Runner) resolveCommand(targetCmd string, args []string, binPaths []stri
 					return nodeExe, append([]string{npxCli}, args...)
 				}
 			}
+			if strings.EqualFold(targetCmd, "pip") || strings.EqualFold(targetCmd, "pip3") {
+				pipExe := filepath.Join(binDir, platExecutable("pip"))
+				if fileExists(pipExe) {
+					return pipExe, args
+				}
+				pyExe := filepath.Join(binDir, platExecutable("python"))
+				if fileExists(pyExe) {
+					return pyExe, append([]string{"-m", "pip"}, args...)
+				}
+				// Check parent python dir
+				parentPyExe := filepath.Join(binDir, "..", platExecutable("python"))
+				if fileExists(parentPyExe) {
+					return parentPyExe, append([]string{"-m", "pip"}, args...)
+				}
+			}
 
 			extensions := []string{"", ".exe", ".cmd", ".bat"}
 			for _, ext := range extensions {
@@ -90,4 +105,11 @@ func (r *Runner) resolveCommand(targetCmd string, args []string, binPaths []stri
 func fileExists(path string) bool {
 	info, err := os.Stat(path)
 	return err == nil && !info.IsDir()
+}
+
+func platExecutable(name string) string {
+	if runtime.GOOS == "windows" && !strings.HasSuffix(strings.ToLower(name), ".exe") {
+		return name + ".exe"
+	}
+	return name
 }
