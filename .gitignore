@@ -1,0 +1,22 @@
+# Executables
+*.exe
+splsh
+
+# Splsh project local directory
+.splsh/
+
+# Node dependencies and build
+node_modules/
+dist/
+.vite/
+
+# Java build output
+bin/
+*.class
+
+# .NET build output
+obj/
+
+# OS metadata
+.DS_Store
+Thumbs.db
