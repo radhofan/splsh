@@ -6,13 +6,14 @@ Splsh provides a reproducible development environment without containers or VMs.
 
 ---
 
-## 💡 Why Splsh?
+## Why Splsh?
 
-Managing global runtimes (Node.js, .NET, Java, Python, Go) across multiple projects often leads to **PATH pollution**, conflicting runtime versions, and complex version managers (`nvm`, `nvs`, `sdkman`, `pyenv`, `asdf`) that modify global state.
+Managing global runtimes (Node.js, .NET, Java, Python, Go) across multiple projects often leads to **PATH pollution**, conflicting runtime versions, and complex version managers (`nvm`, `nvs`, `sdkman`, `pyenv`, `asdf`) that modify global state. Docker solves reproducibility but introduces container overhead and resource consumption.
 
-Docker solves reproducibility but introduces container overhead, file-system synchronization lag, hypervisor resource consumption, and complex IDE integrations on Windows.
+Splsh's philosophy is **run and forget**. The aim of this tool is minimize storage and resource consumption on machines as much as possible while still providing exact replication for projects.
 
-**Splsh takes a third approach:**
+**Splsh's approach:**
+
 - **No containers or VMs**: Binaries execute natively on the host OS.
 - **Zero global PATH pollution**: Runtimes are isolated inside `.splsh/tools/` within each project repository.
 - **Reproducible environment**: A single `splsh.yaml` defines required project toolchains.
@@ -20,55 +21,59 @@ Docker solves reproducibility but introduces container overhead, file-system syn
 
 ---
 
-## 🛠️ Supported Runtimes & Toolchains
+## Current Supported Runtimes & Toolchains
 
-| Tool / Runtime | Manifest Key | Resolved Source | Provided Binaries | Managed Environment Variables | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Node.js** | `node` | nodejs.org dist | `node`, `npm`, `npx`, `corepack` | `PATH` | ✅ Supported |
-| **Java JDK** | `java` | Adoptium Temurin JDK | `java`, `javac`, `jar`, `javap` | `JAVA_HOME`, `PATH` | ✅ Supported |
-| **.NET SDK** | `dotnet` | Microsoft .NET Release Index | `dotnet` | `DOTNET_ROOT`, `PATH` | ✅ Supported |
-| **Go SDK** | `go` | go.dev/dl | `go`, `gofmt` | `GOROOT`, `PATH` | ✅ Supported |
-| **Python** | `python` | Standalone Python Distribution | `python`, `pip`, `venv` | `PYTHONHOME`, `PATH` | ✅ Supported |
+| Tool / Runtime | Manifest Key | Resolved Source                | Provided Binaries                | Managed Environment Variables | Status    |
+| :------------- | :----------- | :----------------------------- | :------------------------------- | :---------------------------- | :-------- |
+| **Node.js**    | `node`       | nodejs.org dist                | `node`, `npm`, `npx`, `corepack` | `PATH`                        | Supported |
+| **Java JDK**   | `java`       | Adoptium Temurin JDK           | `java`, `javac`, `jar`, `javap`  | `JAVA_HOME`, `PATH`           | Supported |
+| **.NET SDK**   | `dotnet`     | Microsoft .NET Release Index   | `dotnet`                         | `DOTNET_ROOT`, `PATH`         | Supported |
+| **Go SDK**     | `go`         | go.dev/dl                      | `go`, `gofmt`                    | `GOROOT`, `PATH`              | Supported |
+| **Python**     | `python`     | Standalone Python Distribution | `python`, `pip`, `venv`          | `PYTHONHOME`, `PATH`          | Supported |
 
-### 🗄️ Planned Native Services
+### Planned Native Services
 
-| Service | Manifest Key | Process Management | Status |
-| :--- | :--- | :--- | :--- |
-| **PostgreSQL** | `postgres` | Native process supervision | 🗓️ Roadmap |
-| **Redis** | `redis` | Native process supervision | 🗓️ Roadmap |
-| **RabbitMQ** | `rabbitmq` | Native process supervision | 🗓️ Roadmap |
+| Service        | Manifest Key | Process Management         | Status      |
+| :------------- | :----------- | :------------------------- | :---------- |
+| **PostgreSQL** | `postgres`   | Native process supervision | In progress |
+| **Redis**      | `redis`      | Native process supervision | In progress |
+| **RabbitMQ**   | `rabbitmq`   | Native process supervision | In progress |
 
 ---
 
-## 📂 Demo Projects
+## Demo Projects
 
-The repository includes ready-to-run demo projects inside [`demo/`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo):
+The repository includes ready-to-run demo projects inside [`demo/`](splsh/demo):
 
-1. **[`demo/node-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/node-demo)** (Node.js React + Vite SPA):
+1. **[`demo/node-demo`](splsh/demo/node-demo)** (Node.js React + Vite SPA):
+
    ```cmd
    cd demo/node-demo
    ..\..\splsh.exe npm run dev
    ```
 
-2. **[`demo/java-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/java-demo)** (Java JDK App):
+2. **[`demo/java-demo`](splsh/demo/java-demo)** (Java JDK App):
+
    ```cmd
    cd demo/java-demo
    ..\..\splsh.exe java -cp bin com.demo.Application
    ```
 
-3. **[`demo/net-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/net-demo)** (ASP.NET Core Web API):
+3. **[`demo/net-demo`](splsh/demo/net-demo)** (ASP.NET Core Web API):
+
    ```cmd
    cd demo/net-demo
    ..\..\splsh.exe dotnet run
    ```
 
-4. **[`demo/python-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/python-demo)** (Python Standalone App):
+4. **[`demo/python-demo`](splsh/demo/python-demo)** (Python Standalone App):
+
    ```cmd
    cd demo/python-demo
    ..\..\splsh.exe python app.py
    ```
 
-5. **[`demo/go-demo`](file:///c:/Users/USER/MyFiles/01_DEVELOPMENT/tanren-works/splsh/demo/go-demo)** (Go Application):
+5. **[`demo/go-demo`](demo/go-demo)** (Go Application):
    ```cmd
    cd demo/go-demo
    ..\..\splsh.exe go run main.go
@@ -117,7 +122,7 @@ splsh python app.py
 
 ---
 
-## 🧹 Removing Splsh from a Project
+## Remove Splsh from a Project
 
 To completely remove `splsh` configuration, downloaded tools, and binaries from a project directory:
 
@@ -129,7 +134,7 @@ This safely deletes `.splsh/`, `splsh.yaml`, and removes the `.splsh/` entry fro
 
 ---
 
-## 📖 Complete CLI Reference
+## CLI Reference
 
 - `splsh init`: Initialize `splsh.yaml` with auto-detected project dependencies.
 - `splsh install`: Download and extract declared tools into `.splsh/tools/`.
@@ -137,3 +142,7 @@ This safely deletes `.splsh/`, `splsh.yaml`, and removes the `.splsh/` entry fro
 - `splsh env`: Inspect constructed environment variables (`PATH`, `JAVA_HOME`, `DOTNET_ROOT`, `GOROOT`, `PYTHONHOME`).
 - `splsh remove`: Remove all splsh configuration and `.splsh` binaries from the project.
 - `splsh <tool> <args...>`: Transparently execute any installed project toolchain.
+
+## Future works
+
+Currently aiming to make Splsh as lightweight as possible with some potential improvements on the Go code and currently still in development for making native processes and programming environment faster within Splsh to avoid splsh's own overhead.
