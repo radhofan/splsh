@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT license"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26.2-007d9c?style=flat-square" alt="Go 1.26.2"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Platform-Windows%20first-2563eb?style=flat-square" alt="Windows first"></a>
   <a href="#supported-toolchains"><img src="https://img.shields.io/badge/Toolchains-5-0f766e?style=flat-square" alt="Five supported toolchains"></a>
