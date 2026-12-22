@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
   <a href="#how-it-works">How It Works</a> &nbsp;·&nbsp;
   <a href="#supported-toolchains">Toolchains</a> &nbsp;·&nbsp;
   <a href="#verification">Verification</a> &nbsp;·&nbsp;
@@ -94,7 +95,6 @@ Native PostgreSQL, Redis, and RabbitMQ process management is planned. Reducing C
 
 - [Demo projects](demo) for Node.js, Java, .NET, Go, and Python.
 - [GitHub Issues](https://github.com/radhofan/splsh/issues) for bugs, usage questions, and feature requests.
-- [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) for participating in the project.
 
 <details>
 <summary><strong>CLI reference</strong></summary>
@@ -109,3 +109,7 @@ Native PostgreSQL, Redis, and RabbitMQ process management is planned. Reducing C
 | `splsh remove` | Delete `.splsh/` and `splsh.yaml`, and remove the `.splsh/` entry from `.gitignore`. |
 
 </details>
+
+## Contributing
+
+Read the [contributing guide](CONTRIBUTING.md) to claim an issue, verify your changes, and open a pull request. See the [Code of Conduct](CODE_OF_CONDUCT.md) for community expectations.
