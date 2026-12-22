@@ -1,95 +1,58 @@
 # Splsh
 
-> **Lightweight, Windows-first project-local development environment manager.**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-banner-light.svg">
+    <img src="docs/assets/hero-banner-light.svg" alt="Splsh provisions development tools from a project manifest" width="100%">
+  </picture>
+</p>
 
-Splsh provides a reproducible development environment without containers or VMs. Applications run natively on your host machine while toolchains are provisioned locally inside `.splsh/` based on a declarative `splsh.yaml` manifest.
+<p align="center">
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26.2-007d9c?style=flat-square" alt="Go 1.26.2"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Platform-Windows%20first-2563eb?style=flat-square" alt="Windows first"></a>
+  <a href="#supported-toolchains"><img src="https://img.shields.io/badge/Toolchains-5-0f766e?style=flat-square" alt="Five supported toolchains"></a>
+</p>
 
----
-
-## Why Splsh?
-
-Managing global runtimes (Node.js, .NET, Java, Python, Go) across multiple projects often leads to **PATH pollution**, conflicting runtime versions, and complex version managers (`nvm`, `nvs`, `sdkman`, `pyenv`, `asdf`) that modify global state. Docker solves reproducibility but introduces container overhead and resource consumption.
-
-Splsh's philosophy is **run and forget**. The aim of this tool is minimize storage and resource consumption on machines as much as possible while still providing exact replication for projects.
-
-**Splsh's approach:**
-
-- **No containers or VMs**: Binaries execute natively on the host OS.
-- **Zero global PATH pollution**: Runtimes are isolated inside `.splsh/tools/` within each project repository.
-- **Reproducible environment**: A single `splsh.yaml` defines required project toolchains.
-- **Seamless workflow**: Run commands like `splsh node --version` or `splsh npm install` without manually managing PATH variables.
-
----
-
-## Current Supported Runtimes & Toolchains
-
-| Tool / Runtime | Manifest Key | Resolved Source                | Provided Binaries                | Managed Environment Variables | Status    |
-| :------------- | :----------- | :----------------------------- | :------------------------------- | :---------------------------- | :-------- |
-| **Node.js**    | `node`       | nodejs.org dist                | `node`, `npm`, `npx`, `corepack` | `PATH`                        | Supported |
-| **Java JDK**   | `java`       | Adoptium Temurin JDK           | `java`, `javac`, `jar`, `javap`  | `JAVA_HOME`, `PATH`           | Supported |
-| **.NET SDK**   | `dotnet`     | Microsoft .NET Release Index   | `dotnet`                         | `DOTNET_ROOT`, `PATH`         | Supported |
-| **Go SDK**     | `go`         | go.dev/dl                      | `go`, `gofmt`                    | `GOROOT`, `PATH`              | Supported |
-| **Python**     | `python`     | Standalone Python Distribution | `python`, `pip`, `venv`          | `PYTHONHOME`, `PATH`          | Supported |
-
-### Planned Native Services
-
-| Service        | Manifest Key | Process Management         | Status      |
-| :------------- | :----------- | :------------------------- | :---------- |
-| **PostgreSQL** | `postgres`   | Native process supervision | In progress |
-| **Redis**      | `redis`      | Native process supervision | In progress |
-| **RabbitMQ**   | `rabbitmq`   | Native process supervision | In progress |
+<p align="center">
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#how-it-works">How It Works</a> &nbsp;·&nbsp;
+  <a href="#supported-toolchains">Toolchains</a> &nbsp;·&nbsp;
+  <a href="#verification">Verification</a> &nbsp;·&nbsp;
+  <a href="#roadmap">Roadmap</a> &nbsp;·&nbsp;
+  <a href="#documentation-and-help">Help</a>
+</p>
 
 ---
 
-## Demo Projects
+**Splsh is a Windows-first development environment manager.** Declare tool versions in `splsh.yaml` and run them natively from the project. Splsh installs runtimes under `.splsh/tools/` and configures the environment for the command it launches, so projects can use different versions without changing your global `PATH` or running a container or VM.
 
-The repository includes ready-to-run demo projects inside [`demo/`](splsh/demo):
+## Quick Start
 
-1. **[`demo/node-demo`](splsh/demo/node-demo)** (Node.js React + Vite SPA):
+> [!IMPORTANT]
+> These commands require an existing Splsh executable on your `PATH`. This checkout does not include the CLI entry point or a prebuilt executable, so a fresh clone cannot build or run the CLI on its own.
 
-   ```cmd
-   cd demo/node-demo
-   ..\..\splsh.exe npm run dev
-   ```
+Run these commands in a project that uses Node.js:
 
-2. **[`demo/java-demo`](splsh/demo/java-demo)** (Java JDK App):
-
-   ```cmd
-   cd demo/java-demo
-   ..\..\splsh.exe java -cp bin com.demo.Application
-   ```
-
-3. **[`demo/net-demo`](splsh/demo/net-demo)** (ASP.NET Core Web API):
-
-   ```cmd
-   cd demo/net-demo
-   ..\..\splsh.exe dotnet run
-   ```
-
-4. **[`demo/python-demo`](splsh/demo/python-demo)** (Python Standalone App):
-
-   ```cmd
-   cd demo/python-demo
-   ..\..\splsh.exe python app.py
-   ```
-
-5. **[`demo/go-demo`](demo/go-demo)** (Go Application):
-   ```cmd
-   cd demo/go-demo
-   ..\..\splsh.exe go run main.go
-   ```
-
----
-
-## 🚀 Quick Start
-
-### 1. Initialize Project Manifest
-
-```cmd
+```powershell
 splsh init
+splsh install
+splsh node --version
 ```
 
-This auto-detects existing project files (`package.json`, `.nvmrc`, `pom.xml`, `*.csproj`, `go.mod`, `.python-version`) and generates `splsh.yaml`:
+`splsh init` detects common project files such as `package.json`, `.nvmrc`, `pom.xml`, `*.csproj`, `go.mod`, and `.python-version`. Check the generated manifest before running `splsh install`. The [Node demo](demo/node-demo) includes a manifest ready to use with an existing Splsh executable.
+
+## How It Works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-light.svg">
+    <img src="docs/assets/workflow-light.svg" alt="Splsh reads splsh.yaml, installs runtimes into .splsh/tools, then runs commands with a project-local environment" width="100%">
+  </picture>
+</p>
+
+A manifest can declare one or more runtimes:
 
 ```yaml
 tools:
@@ -100,49 +63,48 @@ tools:
   python: "3.12"
 ```
 
-### 2. Provision Environment
+Splsh resolves the requested toolchains and verifies SHA-256 checksums when supplied by the runtime resolver. Commands such as `splsh npm run dev` and `splsh go run main.go` use the provisioned tools. Use `splsh list` to check installation status or `splsh env` to inspect the environment.
 
-```cmd
-splsh install
+## Supported Toolchains
+
+| Runtime | Manifest key | Distribution | Example |
+|---|---|---|---|
+| Node.js | `node` | Node.js distribution | `splsh npm run dev` |
+| Java JDK | `java` | Adoptium Temurin | `splsh java -version` |
+| .NET SDK | `dotnet` | Microsoft .NET release index | `splsh dotnet run` |
+| Go SDK | `go` | Go downloads | `splsh go run main.go` |
+| Python | `python` | Python Standalone Builds | `splsh python app.py` |
+
+## Verification
+
+Run the Go package tests from the repository root with the toolchain declared in [go.mod](go.mod):
+
+```powershell
+go test ./...
 ```
 
-Splsh resolves required tools, verifies SHA256 checksums from official distribution sources, and extracts binaries into `.splsh/tools/`.
+The repository includes tests for manifest parsing, project handling, environment construction, archive extraction, and process execution.
 
-### 3. Execute Commands
+## Roadmap
 
-Invoke native toolchains directly through `splsh`:
+Native PostgreSQL, Redis, and RabbitMQ process management is planned. Reducing CLI startup and provisioning overhead is also ongoing work.
 
-```cmd
-splsh npm run dev
-splsh java -cp bin com.demo.Application
-splsh dotnet run
-splsh go run main.go
-splsh python app.py
-```
+## Documentation and Help
 
----
+- [Demo projects](demo) for Node.js, Java, .NET, Go, and Python.
+- [GitHub Issues](https://github.com/radhofan/splsh/issues) for bugs, usage questions, and feature requests.
+- [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) for participating in the project.
 
-## Remove Splsh from a Project
+<details>
+<summary><strong>CLI reference</strong></summary>
 
-To completely remove `splsh` configuration, downloaded tools, and binaries from a project directory:
+| Command | Purpose |
+|---|---|
+| `splsh init` | Detect project files and create `splsh.yaml`. |
+| `splsh install` | Provision the tools declared in the manifest. |
+| `splsh list` | Compare declared tools with installed versions. |
+| `splsh env` | Print the generated environment, including `PATH` and runtime-specific variables. |
+| `splsh <tool> <args...>` | Run a provisioned tool in the project environment. |
+| `splsh remove` | Delete `.splsh/` and `splsh.yaml`, and remove the `.splsh/` entry from `.gitignore`. |
 
-```cmd
-splsh remove
-```
-
-This safely deletes `.splsh/`, `splsh.yaml`, and removes the `.splsh/` entry from `.gitignore`.
-
----
-
-## CLI Reference
-
-- `splsh init`: Initialize `splsh.yaml` with auto-detected project dependencies.
-- `splsh install`: Download and extract declared tools into `.splsh/tools/`.
-- `splsh list`: View declared vs installed tools and their version status.
-- `splsh env`: Inspect constructed environment variables (`PATH`, `JAVA_HOME`, `DOTNET_ROOT`, `GOROOT`, `PYTHONHOME`).
-- `splsh remove`: Remove all splsh configuration and `.splsh` binaries from the project.
-- `splsh <tool> <args...>`: Transparently execute any installed project toolchain.
-
-## Future works
-
-Currently aiming to make Splsh as lightweight as possible with some potential improvements on the Go code and currently still in development for making native processes and programming environment faster within Splsh to avoid splsh's own overhead.
+</details>

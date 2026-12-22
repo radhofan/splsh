@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 224" width="1040" height="224" role="img" aria-labelledby="title">
+  <title id="title">Project toolchain workflow</title>
+  <rect x="2" y="2" width="1036" height="220" rx="22" fill="#101827" stroke="#3c4b63" stroke-width="2"/>
+  <text x="40" y="53" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#f1f5f9">Project toolchain workflow</text>
+  <rect x="40" y="78" width="276" height="109" rx="15" fill="#172d53" stroke="none" stroke-width="2"/>
+  <text x="56" y="108" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#bfdbfe">Read the manifest</text>
+  <text x="56" y="141" font-family="monospace" font-size="23" font-weight="700" fill="#f1f5f9">splsh.yaml</text>
+  <text x="56" y="168" font-family="system-ui, sans-serif" font-size="16" font-weight="400" fill="#b6c4d7">Project tool versions</text>
+  <path d="M327 133h43m-7 -7 7 7-7 7" fill="none" stroke="#b6c4d7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="382" y="78" width="276" height="109" rx="15" fill="#123a39" stroke="none" stroke-width="2"/>
+  <text x="398" y="108" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#99f6e4">Install runtimes</text>
+  <text x="398" y="141" font-family="monospace" font-size="23" font-weight="700" fill="#f1f5f9">.splsh/tools/</text>
+  <text x="398" y="168" font-family="system-ui, sans-serif" font-size="16" font-weight="400" fill="#b6c4d7">Project-local tools</text>
+  <path d="M669 133h43m-7 -7 7 7-7 7" fill="none" stroke="#b6c4d7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="724" y="78" width="276" height="109" rx="15" fill="#30234f" stroke="none" stroke-width="2"/>
+  <text x="740" y="108" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#ddd6fe">Run a command</text>
+  <text x="740" y="141" font-family="monospace" font-size="23" font-weight="700" fill="#f1f5f9">splsh npm run dev</text>
+  <text x="740" y="168" font-family="system-ui, sans-serif" font-size="16" font-weight="400" fill="#b6c4d7">Native process + local PATH</text>
+</svg>
