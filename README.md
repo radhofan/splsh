@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-banner-light.svg">
-    <img src="docs/assets/hero-banner-light.svg" alt="Splsh provisions development tools from a project manifest" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/splsh-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/splsh-banner-light.svg">
+    <img src="docs/assets/splsh-banner-light.svg" alt="Splsh provisions development tools from a project manifest" width="100%">
   </picture>
 </p>
 
@@ -47,9 +47,9 @@ splsh node --version
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-light.svg">
-    <img src="docs/assets/workflow-light.svg" alt="Splsh reads splsh.yaml, installs runtimes into .splsh/tools, then runs commands with a project-local environment" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/splsh-workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/splsh-workflow-light.svg">
+    <img src="docs/assets/splsh-workflow-light.svg" alt="Splsh reads splsh.yaml, installs runtimes into .splsh/tools, then runs commands with a project-local environment" width="100%">
   </picture>
 </p>
 

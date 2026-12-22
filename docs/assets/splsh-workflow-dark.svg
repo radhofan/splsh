@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="354" viewBox="0 0 1120 354" role="img" aria-labelledby="title desc">
+  <title id="title">Splsh project toolchain workflow</title>
+  <desc id="desc">Splsh reads the project manifest, installs runtimes locally, and runs native commands with a project-specific PATH.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#53617d" opacity=".43"/>
+    </pattern>
+    <pattern id="hatch-0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#85daa4" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-1" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#8bcaff" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#f6c775" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-3" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#c9a5ff" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-4" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#ff9cae" stroke-width="1" opacity=".27"/>
+    </pattern>
+  </defs>
+  <rect x="9" y="8" width="1102" height="338" rx="24" fill="#161823"/>
+  <rect x="10" y="9" width="1100" height="336" rx="23" fill="url(#dots)"/>
+  <path d="M 24 9 Q 560 6 1096 8 Q 1112 7 1111 23 L 1110 331 Q 1112 347 1096 346 Q 560 348 24 345 Q 8 347 9 331 L 10 23 Q 8 8 24 9 Z" fill="none" stroke="#727a96" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 15 23 Q 11 11 33 12 L 1084 11 M 1106 319 Q 1110 343 1085 342 L 39 343" fill="none" stroke="#727a96" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="51" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="19" font-weight="800" fill="#8bcaff">Splsh</text>
+  <text x="48" y="96" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="40" font-weight="800" fill="#f4effb" letter-spacing="-0.8">From manifest to native command</text>
+  <text x="49" y="127" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="21" font-weight="500" fill="#b9bed2">Project-scoped tools without changing the global PATH.</text>
+  <rect x="49" y="156" width="318" height="142" rx="15" fill="#203447"/>
+  <path d="M 64 157 Q 208 154 352 156 Q 368 155 367 171 L 366 283 Q 368 299 352 298 Q 208 300 64 297 Q 48 299 49 283 L 50 171 Q 48 156 64 157 Z" fill="none" stroke="#8bcaff" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 55 171 Q 51 159 73 160 L 340 159 M 362 271 Q 366 295 341 294 L 79 295" fill="none" stroke="#8bcaff" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="194" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="26" font-weight="800" fill="#f4effb">Declare</text>
+  <text x="66" y="229" text-anchor="start" font-family="monospace" font-size="21" font-weight="500" fill="#8bcaff">splsh.yaml</text>
+  <text x="66" y="267" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="18" font-weight="500" fill="#b9bed2">Select runtime versions.</text>
+  <path d="M 371 229 Q 381.5 225 392 229 m -8 -6 l 8 6 -8 6" fill="none" stroke="#b9bed2" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="397" y="156" width="318" height="142" rx="15" fill="#20392d"/>
+  <path d="M 412 157 Q 556 154 700 156 Q 716 155 715 171 L 714 283 Q 716 299 700 298 Q 556 300 412 297 Q 396 299 397 283 L 398 171 Q 396 156 412 157 Z" fill="none" stroke="#85daa4" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 403 171 Q 399 159 421 160 L 688 159 M 710 271 Q 714 295 689 294 L 427 295" fill="none" stroke="#85daa4" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="414" y="194" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="26" font-weight="800" fill="#f4effb">Provision</text>
+  <text x="414" y="229" text-anchor="start" font-family="monospace" font-size="21" font-weight="500" fill="#85daa4">.splsh/tools/</text>
+  <text x="414" y="267" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="18" font-weight="500" fill="#b9bed2">Install into the project.</text>
+  <path d="M 719 229 Q 729.5 225 740 229 m -8 -6 l 8 6 -8 6" fill="none" stroke="#b9bed2" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="745" y="156" width="318" height="142" rx="15" fill="#352749"/>
+  <path d="M 760 157 Q 904 154 1048 156 Q 1064 155 1063 171 L 1062 283 Q 1064 299 1048 298 Q 904 300 760 297 Q 744 299 745 283 L 746 171 Q 744 156 760 157 Z" fill="none" stroke="#c9a5ff" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 751 171 Q 747 159 769 160 L 1036 159 M 1058 271 Q 1062 295 1037 294 L 775 295" fill="none" stroke="#c9a5ff" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="762" y="194" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="26" font-weight="800" fill="#f4effb">Run</text>
+  <text x="762" y="229" text-anchor="start" font-family="monospace" font-size="21" font-weight="500" fill="#c9a5ff">splsh npm run dev</text>
+  <text x="762" y="267" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="18" font-weight="500" fill="#b9bed2">Launch with the local PATH.</text>
+</svg>
